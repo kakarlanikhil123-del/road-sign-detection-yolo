@@ -1,0 +1,34 @@
+{
+  "baseline_yolov8n": {
+    "label": "YOLOv8n (Baseline \u2014 scratch)",
+    "mAP50": 0.96799,
+    "mAP50_95": 0.8485
+  },
+  "strong_yolov8s": {
+    "label": "YOLOv8s (Strong \u2014 COCO pretrained)",
+    "mAP50": 0.97829,
+    "mAP50_95": 0.85478
+  },
+  "improvement": {
+    "mAP50": 0.0103,
+    "mAP50_95": 0.0063
+  },
+  "num_classes": 15,
+  "classes": [
+    "Stop",
+    "Red Light",
+    "Green Light",
+    "Speed Limit 10",
+    "Speed Limit 20",
+    "Speed Limit 30",
+    "Speed Limit 40",
+    "Speed Limit 50",
+    "Speed Limit 60",
+    "Speed Limit 70",
+    "Speed Limit 80",
+    "Speed Limit 90",
+    "Speed Limit 100",
+    "Speed Limit 110",
+    "Speed Limit 120"
+  ]
+}
