@@ -22,12 +22,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_MODEL = SCRIPT_DIR / "yolov8s-best.pt"
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Traffic Signal Detection Inference")
     parser.add_argument(
-        "--model", type=str, default="models/best.pt",
-        help="Path to trained YOLOv8 .pt weights file"
+        "--model", type=str, default=str(DEFAULT_MODEL),
+        help="Path to trained YOLOv8 .pt weights file "
+             "(default: yolov8s-best.pt next to this script)"
     )
     parser.add_argument(
         "--source", type=str, required=True,
@@ -62,11 +66,18 @@ def parse_args():
 
 def load_model(model_path: str) -> YOLO:
     """Load YOLOv8 model from path."""
-    if not os.path.exists(model_path):
-        logger.error(f"Model not found at: {model_path}")
+    path = Path(model_path)
+    if not path.is_absolute() and not path.exists():
+        # A relative --model path may be meant relative to the script folder.
+        candidate = SCRIPT_DIR / path
+        if candidate.exists():
+            path = candidate
+    if not path.exists():
+        logger.error(f"Model not found at: {path}")
+        logger.error(f"Default model is: {DEFAULT_MODEL}")
         sys.exit(1)
-    logger.info(f"Loading model: {model_path}")
-    model = YOLO(model_path)
+    logger.info(f"Loading model: {path}")
+    model = YOLO(str(path))
     logger.info(f"Model loaded. Classes: {list(model.names.values())}")
     return model
 
